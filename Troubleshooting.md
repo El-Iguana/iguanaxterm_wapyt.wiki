@@ -21,8 +21,12 @@ VNC, tunnel through an SSH session
 first. If the change is expected, right-click the session → **Forget host
 key**, and connect again.
 
-**"This private key is encrypted and needs its passphrase."** The session
-editor has no passphrase field; use a key without a passphrase.
+**"This private key is encrypted and needs its passphrase."** Enter it in the
+session's **Key passphrase** field (Edit). Before 2.1.1 there was no such
+field, so encrypted keys could not be used.
+
+**"The passphrase for this private key is wrong."** Retype it in **Key
+passphrase**. It is stored encrypted and never shown, so a typo cannot be seen.
 
 **A terminal opens and closes at once behind a proxy.** The proxy is not
 passing WebSockets; see

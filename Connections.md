@@ -40,6 +40,7 @@ uses.
 | **Username** | SSH, SFTP and FTP |
 | **Password** | SSH, SFTP, FTP and VNC |
 | **Private key (PEM)** | SSH and SFTP: RSA, Ed25519 or ECDSA. Used instead of the password when present. DSA keys are not supported |
+| **Key passphrase** | Only for an encrypted key (from 2.1.1). Stored encrypted and never shown; left blank, the stored one is kept. A new key drops the old passphrase unless you give one with it |
 | **Connect** | VNC only: **Directly**, or **Through SSH session "…"** to tunnel |
 | **Description** | Shown in the tooltip |
 
