@@ -1,0 +1,1 @@
+IguanaXterm is MIT-licensed · [Repository](https://github.com/El-Iguana/iguanaxterm_wapyt) · [Install guide](https://github.com/El-Iguana/iguanaxterm_wapyt/blob/main/INSTALL.md) · [Issues](https://github.com/El-Iguana/iguanaxterm_wapyt/issues)
