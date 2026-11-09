@@ -1,5 +1,6 @@
 A saved connection is called a **session**. Sessions belong to your account;
-nobody else can see or use them.
+nobody else can see or use them unless you share them in a
+[site list](Administration#site-lists).
 
 ## The session library
 
@@ -12,6 +13,18 @@ on top. Hover a session for its user, host, port and description.
 - **Right-click** a session for **Connect**, **Browse files**, **Edit**,
   **Forget host key** and **Delete**.
 - **New**, **Edit** and **Delete** in the toolbar act on the selected session.
+
+### Sites shared with you
+
+From 2.3.0, sites someone has shared with you appear below your own folders,
+one group per list, such as **Shared · Lab servers**. Hover one to see who
+shared it. You can **Connect**, and **Browse files** when the list allows
+files; you can't edit or delete them, or forget their host key.
+
+A **User** (see [Administration](Administration#roles)) has no sites of their
+own, so their sidebar holds only shared groups, or "No sites have been shared
+with you yet" until someone assigns a list. **New**, **Edit** and **Delete**
+are not shown to them.
 
 Each connection opens in its own **pane**; connecting twice gives two panes.
 See [Workspace](Workspace).

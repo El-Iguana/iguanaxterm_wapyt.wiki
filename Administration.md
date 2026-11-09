@@ -4,17 +4,64 @@ The first account is created on the first start: `GANXTERM_ADMIN_USER`
 (default `admin`) with `GANXTERM_ADMIN_PASS`, or `change_me` when that is
 unset. IguanaXterm asks for a new password on every load until it is changed.
 
-Administrators manage accounts from **Users** in the toolbar: add them (as
-administrators or not), and right-click one to **Toggle admin**, **Reset
-password** or **Delete user**. A password someone did not choose themselves
-(a new account, or one an administrator reset) is flagged the same way until
-its owner changes it. Everyone changes their own password from **Password**.
-Passwords need at least 8 characters.
+Everyone changes their own password from **Password**. Passwords need at least
+8 characters. A password someone did not choose themselves (a new account, or
+one reset by someone else) is flagged until its owner changes it.
 
-- You cannot delete your own account or remove your own admin rights, and
-  the last administrator cannot be deleted or demoted.
-- Each account's sessions are its own. Deleting an account deletes its saved
-  sessions.
+## Roles
+
+From 2.3.0 every account has one of three roles:
+
+| Role | Can |
+|---|---|
+| **Admin** | Everything: accounts of every role, every site list, any role change |
+| **Power User** | Save, edit and delete their own sites; create **Users**, build site lists, and assign them to the Users they created |
+| **User** | Connect to the sites in the lists assigned to them. Can't create or edit sites |
+
+- A **Power User** sees and manages only the Users they created, and can only
+  create Users. They can't see other Power Users, their Users, or Admins.
+- Only an **Admin** changes roles: right-click an account in **Users** and
+  choose **Make Admin**, **Make Power User** or **Make User**. A change takes
+  effect on the next thing that person does, not at their next sign-in.
+- You cannot delete your own account or remove your own admin rights, so
+  there is always an Admin.
+- Deleting an account deletes its own saved sites. The Users and site lists
+  it created move to whoever deletes it; the confirmation says how many.
+
+**Upgrading to 2.3.0:** administrators stay Admins and **every other account
+becomes a Power User**, so nobody loses their saved sites. Demote anyone who
+should only use shared sites. People already signed in keep their old
+permissions (or fewer) until they sign in again.
+
+## Site lists
+
+A **site list** is a named set of saved sites that you hand to people. They
+connect with the logins stored on those sites **without ever seeing them**.
+The list points at the sites rather than copying them, so changing a site's
+password or host changes it for everyone at once.
+
+Open **Site lists** in the toolbar (Admins and Power Users):
+
+1. Name a list and press **New list**.
+2. Tick the **Sites** to put in it: your own sites (any site, for an Admin).
+3. Tick who it is **Assigned to**: your Users (any account, for an Admin;
+   a Power User given a list sees its sites next to their own).
+4. Leave **Allow file browser** off to give people the terminal or desktop
+   only; switch it on to let them browse, upload and download too.
+
+### Setting up a User in one step
+
+In **Users**, type the name and password, tick their lists under **Assign
+site lists**, and press **Add user**. Right-click a User later and choose
+**Assign site lists…** to change them. The **Site lists** column shows what
+each person has.
+
+### Taking access away
+
+Removing a site from a list, removing a person, deleting a list, switching
+its files off, deleting a site or deleting an account all take effect **at
+once**: anything that person has open on the site closes, with "Access to
+this site was removed", and the site leaves their sidebar.
 
 ## manage.py
 
@@ -25,7 +72,8 @@ The command-line admin tool. In the container, prefix
 |---|---|
 | `python manage.py health` | Exits 0 when the app answers |
 | `python manage.py probe HOST PORT` | Whether this machine (or container) can reach a host and port |
-| `python manage.py users` | Lists accounts |
+| `python manage.py users` | Lists accounts and their roles |
+| `python manage.py set-role NAME ROLE` | Makes an account `admin`, `power` or `user` (from 2.3.0). Refuses to demote the last Admin |
 | `python manage.py reset-password NAME` | Sets a password (prompts twice); `--create` makes a new administrator, `--password-stdin` reads it from standard input |
 
 A password set this way is not flagged for change. On Windows, **Reset
@@ -57,7 +105,8 @@ Set in `.env` for the container, or the environment:
 Everything is in the data volume (`iguanaxterm-data`), or
 `%LOCALAPPDATA%\IguanaXterm` on Windows:
 
-- `iguanaxterm.db`: accounts, saved sessions, pinned host keys and layouts;
+- `iguanaxterm.db`: accounts, saved sessions, site lists, pinned host keys
+  and layouts;
 - **`secret.key`**, which encrypts the stored passwords and private keys.
   **Without it those cannot be read**, so always keep it with the database;
 - `session.key`: losing it only signs everyone out;

@@ -31,6 +31,8 @@ pytincture backend-for-frontend.
 - **Connections** per user: SSH, Telnet, SFTP, FTP(S) and VNC, saved in
   folders with a filter, credentials encrypted at rest and never sent back to
   the browser.
+- **Roles and site lists**: Admins, Power Users and Users. Share sites with
+  people through site lists; they connect with stored logins they never see.
 - **Panes**: every connection gets its own terminal *and* its own file
   browser. Connect to the same host twice and you get two independent shells.
 - **Tabs or tiles**: one pane at a time, or a drag-and-resize grid; any tile

@@ -19,6 +19,10 @@ twice opens two panes with two independent shells.
 The file browser is only opened the first time you click **Files**, so a pane
 used only as a terminal never opens an SFTP connection.
 
+A pane for a [shared site](Connections#sites-shared-with-you) whose list does
+not allow files has no **Files** tab. If the site is taken away while the pane
+is open, it closes with "Access to this site was removed".
+
 ## Tabs or tiles
 
 Two buttons at the right of the toolbar switch the layout:
