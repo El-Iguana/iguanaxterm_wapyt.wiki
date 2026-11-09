@@ -47,6 +47,10 @@ From 2.3.0 Admins and Power Users can share sites through site lists (see
 - FTP over TLS pins the server's certificate the same way, before the
   password is sent. A pinned server that stops offering TLS is refused as a
   downgrade.
+- **RDP certificates are pinned** the same way (from 2.4.0): IguanaXterm reads
+  the server's TLS certificate before guacd connects and tells guacd to accept
+  exactly that one. A changed certificate, or a pinned server that stops
+  offering TLS, is refused. RDP security (legacy mode) has no certificate to pin.
 - A VNC session tunnelled through SSH uses that session's pinned host key.
   Someone using a shared desktop goes through its owner's tunnel without
   being given the tunnel site.
@@ -59,6 +63,9 @@ From 2.3.0 Admins and Power Users can share sites through site lists (see
 - The container publishes its port on `127.0.0.1` only, and runs as an
   unprivileged user. The Windows installer listens on `127.0.0.1` only.
 - Requests are checked against the configured origin and host names.
+- guacd, which does the RDP work, has no login of its own. It is never
+  published, and on host networking it listens on `127.0.0.1` only. The RDP
+  password never reaches the browser.
 - Plain VNC and plain FTP are unencrypted. FTP upgrades to TLS whenever the
   server offers it; for VNC, tunnel through an SSH session.
 

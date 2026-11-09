@@ -1,6 +1,6 @@
 **IguanaXterm** is a self-hosted, browser-based terminal manager: SSH and
-Telnet terminals, SFTP and FTP file browsing, and remote desktops over VNC,
-all from one web page. Nothing to install on the computer you use it from.
+Telnet terminals, SFTP and FTP file browsing, and remote desktops over VNC
+and RDP, all from one web page. Nothing to install on the computer you use it from.
 
 ![IguanaXterm: sessions in folders, and four tiled panes: SSH terminals on three servers and a file browser in a backups folder](https://raw.githubusercontent.com/El-Iguana/iguanaxterm_wapyt/main/docs/images/iguanaxterm.png)
 

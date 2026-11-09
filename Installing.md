@@ -19,6 +19,11 @@ docker compose up -d --build      # or: podman compose up -d --build
 
 Open **<http://127.0.0.1:8765/iguanaxterm>** and sign in as `admin`.
 
+From 2.4.0 compose starts two containers: `iguanaxterm`, and
+`iguanaxterm-guacd`, which does the work for
+[RDP desktops](Remote-Desktops#rdp-desktops). guacd has no login of its own,
+so it is **never published**: only IguanaXterm can reach it.
+
 - **Use `127.0.0.1`, not `localhost`.** IguanaXterm only serves sign-ins over
   plain HTTP on a literal loopback address; `localhost` answers
   *Invalid host header*.
@@ -63,6 +68,8 @@ you to change it.
   **Uninstall IguanaXterm**. Uninstalling asks whether to delete your data;
   the default keeps it.
 - To update, run the new installer over the old one: see [Updating](#updating).
+- **No RDP desktops.** They need guacd, which runs on Linux only; use the
+  container for RDP.
 
 Details: [INSTALL.md §12](https://github.com/El-Iguana/iguanaxterm_wapyt/blob/main/INSTALL.md#12-windows-without-docker-native-installer).
 
@@ -94,7 +101,7 @@ lets you go back.
 
 | Installed as | To update |
 |---|---|
-| Container, cloned with Git | `git pull`, then `docker compose up -d --build`, with the same compose files (`-f …`) you started with |
+| Container, cloned with Git | `git pull`, then `docker compose up -d --build`, with the same compose files (`-f …`) you started with. Updating to 2.4.0 this way also starts the new guacd container |
 | Container, from a ZIP | Unzip the new version into a new folder, copy your `.env` into it, and run `docker compose up -d --build` there, with the same compose files. The project, container and volume have fixed names, so it takes over the same data. |
 | Container, with the `podman run` command | Remove the old container (`podman rm -f iguanaxterm`), then run the `podman build` and `podman run` commands from [INSTALL.md §6](https://github.com/El-Iguana/iguanaxterm_wapyt/blob/main/INSTALL.md#saving-folders-to-this-computer) again. The data volume stays. |
 | Windows installer | Run the new `setup.exe`. **Don't uninstall first.** It installs into the same folder and stops a running IguanaXterm before replacing files; your data lives outside that folder. |

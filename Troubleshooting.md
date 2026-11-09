@@ -79,3 +79,32 @@ engine.
 Still stuck? More in
 [INSTALL.md §10](https://github.com/El-Iguana/iguanaxterm_wapyt/blob/main/INSTALL.md#10-troubleshooting),
 or open an [issue](https://github.com/El-Iguana/iguanaxterm_wapyt/issues).
+
+## RDP desktops
+
+**RDP isn't offered as a session type.** RDP needs guacd: the container
+install starts it, the Windows installer can't (guacd is Linux-only).
+**About** says whether RDP is ready; `manage.py health --rdp` says it too.
+
+**"The RDP service (guacd) isn't reachable."** The `iguanaxterm-guacd`
+container isn't running: `docker compose up -d` starts it,
+`docker compose logs guacd` says why it stopped.
+
+**"The login was refused … Check … the Security setting."** Usually a
+mismatch in the session's **Security**: Windows wants **NLA**, an older or
+non-Windows server wants **TLS** (xrdp has no NLA). Also check the username
+form (`DOMAIN\user`) and that the account may sign in over Remote Desktop.
+
+**"Could not reach the RDP server" / "couldn't reach host:3389".** The server
+isn't listening, or a firewall is in the way. With **Through SSH session**, the
+host and port are as seen from that SSH machine.
+
+**"The host key for … has changed" on an RDP session.** The server's
+certificate changed. Find out why (Windows renews its self-signed RDP
+certificate now and then, and a reinstall makes a new one), then right-click
+the session → **Forget host key**.
+
+**Keys don't reach Windows.** Click inside the desktop first: the keyboard
+only goes there while it has focus. Ctrl+W, Ctrl+T and the Windows key are
+kept by the browser or this computer; see
+[Remote Desktops](Remote-Desktops#in-the-pane-1).

@@ -70,7 +70,7 @@ The command-line admin tool. In the container, prefix
 
 | Command | Does |
 |---|---|
-| `python manage.py health` | Exits 0 when the app answers |
+| `python manage.py health` | Exits 0 when the app answers. `--rdp` also says whether guacd answers (never changes the exit code) |
 | `python manage.py probe HOST PORT` | Whether this machine (or container) can reach a host and port |
 | `python manage.py users` | Lists accounts and their roles |
 | `python manage.py set-role NAME ROLE` | Makes an account `admin`, `power` or `user` (from 2.3.0). Refuses to demote the last Admin |
@@ -94,11 +94,27 @@ Set in `.env` for the container, or the environment:
 | `GANXTERM_MAX_UPLOAD_BYTES` | 64 GiB | Largest single upload; every other request is capped at 2 MiB |
 | `GANXTERM_DOWNLOAD_DIR` | `<data dir>/downloads` | Where folders are [saved on the server](Files#folders-saved-on-the-server), one subfolder per user |
 | `GANXTERM_DOWNLOAD_HOST_DIR` | `~/Downloads/IguanaXterm` | The host folder the downloads options mount; also what messages show |
+| `GANXTERM_GUACD` | `guacd:4822` (compose) | Where guacd answers, for [RDP desktops](Remote-Desktops#rdp-desktops). Unset: RDP is off and not offered. From 2.4.0 |
 | `GANXTERM_UPDATE_CHECK` | `on` | `off` stops the server asking GitHub whether a newer release is out (toolbar badge, About). From 2.1.0 |
 | `GANXTERM_BIND` | `0.0.0.0` | Listen address (`127.0.0.1` with host networking) |
 | `PORT` | `8765` | The service's own listen port |
 | `AUTH_LOGIN_RATE_LIMIT_ATTEMPTS` / `AUTH_LOGIN_RATE_LIMIT_WINDOW_SECONDS` | `20` / `60` | Sign-in throttling (pytincture's) |
 | `GANXTERM_DATA_DIR` | container `/data` | Database and keys. **Do not set it in `.env`** for the container: it would move the data out of the volume |
+
+## RDP and guacd
+
+From 2.4.0, RDP desktops go through **guacd**, Apache Guacamole's proxy, in a
+second container (`iguanaxterm-guacd`) that compose starts with IguanaXterm.
+
+- **guacd has no authentication.** Anyone who can reach its port (4822) can
+  make it connect anywhere. compose never publishes it; with
+  `compose.host-network.yaml` it is started bound to `127.0.0.1`. **Never
+  publish it or bind it to another address.**
+- guacd being down disables RDP and nothing else; the healthcheck keeps
+  checking the app only. **About** says whether RDP is ready, and
+  `manage.py health --rdp` too.
+- Its image is pinned by version and digest, and matches the browser library
+  IguanaXterm ships. Update both together, by updating IguanaXterm.
 
 ## Backups
 

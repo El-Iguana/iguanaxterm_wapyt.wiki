@@ -38,6 +38,7 @@ See [Workspace](Workspace).
 | **SFTP (files only)** | 22 | — | SFTP | For hosts with no shell to offer |
 | **FTP (files only)** | 21 | — | FTP/FTPS | User and password; upgrades to TLS when the server supports it |
 | **VNC (remote desktop)** | 5900 | — | — | A desktop in the pane; see [Remote Desktops](Remote-Desktops) |
+| **RDP (Windows desktop)** | 3389 | — | — | From 2.4.0, container installs only. A Windows desktop in the pane; see [Remote Desktops](Remote-Desktops#rdp-desktops) |
 
 Changing the type sets its default port and enables only the fields that type
 uses.

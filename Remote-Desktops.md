@@ -1,6 +1,10 @@
-A **VNC** session opens a remote desktop in a pane. It tiles, maximizes and
-restores like any other connection, scaled to fit its tile; resizing the tile
-resizes the picture, not the remote screen.
+**VNC** and, from 2.4.0, **RDP** sessions open a remote desktop in a pane. It
+tiles, maximizes and restores like any other connection, scaled to fit its
+tile. For RDP see [RDP desktops](#rdp-desktops) below; everything up to there
+is about VNC, and the clipboard and pane buttons work the same for both.
+
+A VNC desktop's picture is scaled to the tile; resizing the tile resizes the
+picture, not the remote screen.
 
 ## Direct, or through SSH
 
@@ -61,3 +65,81 @@ Classic VNC clipboard text is Latin-1: x11vnc turns characters beyond it into
 A dropped or refused desktop goes back to a **Reconnect** button, with the
 reason in a message, and counts in **Reconnect all**. See
 [Workspace](Workspace#your-layout-comes-back).
+
+## RDP desktops
+
+From 2.4.0, an **RDP (Windows desktop)** session opens Windows, or any RDP
+server such as xrdp, in a pane. The RDP work is done by
+[Apache Guacamole](https://guacamole.apache.org/)'s `guacd`, which uses
+FreeRDP, the same library Remmina uses. It runs as a second, private container
+next to IguanaXterm.
+
+**Only on container installs.** guacd runs on Linux only, so the Windows
+installer has no RDP: the type isn't offered. **About** says whether RDP is
+ready on your server.
+
+### Settings
+
+| Field | Meaning |
+|---|---|
+| **Username** | `user`, `DOMAIN\user` or `user@domain` |
+| **Domain** | Optional; wins over a domain typed into the username |
+| **Security** | **Negotiate** (default) suits most servers. **NLA** is what Windows asks for by default. **TLS** for servers without NLA. **RDP security** is legacy: weak, and there's no certificate to check |
+| **When the pane resizes** | **Follow the pane (display update)**: the remote screen takes the pane's size, live. **(reconnect)** for older servers that can only change size by reconnecting. **Fixed size** keeps the first size and scales the picture |
+| **Keyboard layout** | The layout the Windows session uses, so keys map to the right characters |
+| **Admin console session** | Connect to the server's console session (`mstsc /admin`) |
+| **Connect** | Directly, or through an SSH session, as for VNC |
+
+The password **never reaches the browser**. IguanaXterm does the login with
+guacd itself, and the page only receives the picture.
+
+### The certificate is pinned
+
+Most RDP servers present a self-signed certificate, which a browser-style
+check would reject and most clients just ignore. IguanaXterm instead pins it
+on the first connect, as it does SSH host keys. It reads the certificate
+itself first, then tells guacd to accept exactly that one.
+
+- **A changed certificate is refused**, with the same message as a changed SSH
+  host key. Once you know why it changed (a reinstalled server, a renewed
+  certificate), right-click the session → **Forget host key** and connect
+  again.
+- A pinned server that suddenly offers no TLS at all is refused too, as a
+  downgrade.
+- With **RDP security** there is no certificate, so nothing is pinned. Use it
+  only on a network you trust.
+
+### In the pane
+
+The VNC buttons (**Paste to desktop**, **Copy from desktop**,
+**Ctrl+Alt+Del**), plus:
+
+| Button | Does |
+|---|---|
+| **Win** | Sends the Windows key, which this computer keeps for itself |
+| **Fullscreen** | Fills the screen with the desktop; **Esc** leaves |
+
+- **The keyboard only reaches Windows while the desktop has focus.** Click it
+  first. Typing in another pane never goes there.
+- **Clipboard, both ways**, as for VNC: what Windows copies lands here, and
+  **Ctrl+V** inside the desktop sends your clipboard across and pastes.
+- **Keys the browser keeps:** Ctrl+W, Ctrl+T, Ctrl+N and Ctrl+Tab close or
+  open browser tabs and never reach Windows; Alt+Tab, the Windows key and
+  Ctrl+Alt+Del go to your own computer. Use the pane's buttons for
+  Ctrl+Alt+Del and the Windows key, or **Fullscreen**, where the browser
+  passes more keys through.
+- A restored layout shows RDP panes with **Reconnect**, never connecting by
+  itself.
+
+### Through SSH
+
+As for VNC, **Connect → Through SSH session "…"** reaches a desktop that only
+the SSH machine can see; give **Host** as seen from there. guacd makes its own
+connection, so IguanaXterm opens the SSH tunnel and gives guacd a one-time
+local port for it. That port accepts one connection, from guacd only.
+
+### Not yet
+
+Audio, file transfer through a shared drive, RD Gateway, recording and
+printing are planned for later
+([#63](https://github.com/El-Iguana/iguanaxterm_wapyt/issues/63)).
