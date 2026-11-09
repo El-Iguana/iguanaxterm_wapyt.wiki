@@ -30,6 +30,21 @@ The right-click **Paste** needs the browser's permission to read the
 clipboard; if it is refused, the message points you to `Ctrl+V`, which needs
 none.
 
+### In programs that use the mouse
+
+Some full-screen programs take over the mouse: Claude Code (in full-screen
+mode), tmux with `mouse on`, vim with `mouse=a`, Midnight Commander. Dragging
+then selects inside the program, not the terminal, and `Ctrl+C` goes to the
+program. Two ways to copy:
+
+- **Use the program's own copy.** These programs send the copied text to the
+  terminal (OSC 52), and IguanaXterm puts it on your computer's clipboard,
+  with the usual "Copied" message. In Claude Code, selecting text copies it.
+- **Hold Shift while dragging.** That makes an ordinary terminal selection;
+  then press `Ctrl+C` or `Ctrl+Shift+C`.
+
+A remote program can only *write* your clipboard this way, never read it.
+
 ## When the connection drops
 
 The terminal reconnects on its own, with growing pauses between attempts, up
