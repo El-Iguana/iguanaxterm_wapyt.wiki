@@ -89,6 +89,8 @@ ready on your server.
 | **Keyboard layout** | The layout the Windows session uses, so keys map to the right characters |
 | **Admin console session** | Connect to the server's console session (`mstsc /admin`) |
 | **Play the desktop's sound** | On by default. Turn it off to save bandwidth on a slow link: then no sound is sent at all |
+| **Performance** | **Balanced** (default): the server's colour depth, with themes and font smoothing. **Best quality** for a fast network: 32-bit colour and every Windows effect (wallpaper, window contents while dragging, Aero, menu animations). **Slow link**: 16-bit colour, no effects. **Custom** lets you pick the colour depth and each effect |
+| **Use every pixel on high-DPI screens** | Off by default. On a high-DPI (Retina, 4K) screen the desktop is normally drawn at normal size and stretched, so it looks a little soft. On sends every pixel: sharp, but Windows draws everything smaller (half size on a 2x screen). Raise the display scaling inside Windows to make it bigger again |
 | **Connect** | Directly, or through an SSH session, as for VNC |
 
 The password **never reaches the browser**. IguanaXterm does the login with
@@ -142,8 +144,14 @@ the SSH machine can see; give **Host** as seen from there. guacd makes its own
 connection, so IguanaXterm opens the SSH tunnel and gives guacd a one-time
 local port for it. That port accepts one connection, from guacd only.
 
-### Not yet
+### Not supported, or not yet
 
-Microphone, performance presets, RD Gateway, file transfer through a shared
-drive, printing and recording are planned
+- **Multiple monitors:** guacd, which does the RDP work, can't span a session
+  across monitors. **Fullscreen** fills one.
+- **Sharp and normal size at once** on a high-DPI screen: guacd doesn't pass a
+  display scale to Windows, so it's one or the other (see **Use every
+  pixel**).
+
+Microphone, RD Gateway, file transfer through a shared drive, printing and
+recording are planned
 ([#63](https://github.com/El-Iguana/iguanaxterm_wapyt/issues/63)).
