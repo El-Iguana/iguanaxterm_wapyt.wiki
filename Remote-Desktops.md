@@ -95,6 +95,8 @@ ready on your server.
 | **Remote Desktop Gateway** | For a desktop behind a gateway (the usual setup for company Windows machines). Give the gateway's host and port (443); **Host** above is then the desktop as the gateway sees it. A gateway and an SSH tunnel can't be combined |
 | **Gateway uses the same login** | On by default. Off shows the gateway's own username, domain and password. The gateway password is stored encrypted, like the site's |
 | **Desktop certificate thumbprint** | Optional, for a desktop behind a gateway. See below |
+| **Shared drive in Windows** | Off by default. Windows gets a drive named **IguanaXterm**, and the pane gets a **Files** tab showing the same folder. Shown only where the server has drives set up (the container installs do) |
+| **Files can go to Windows / come from Windows** | Both on by default. Turn one off to make the drive one-way: IguanaXterm then can't put files in (or change or delete them), or can't take files out |
 
 The password **never reaches the browser**. IguanaXterm does the login with
 guacd itself, and the page only receives the picture.
@@ -155,6 +157,26 @@ The VNC buttons (**Paste to desktop**, **Copy from desktop**,
 - A restored layout shows RDP panes with **Reconnect**, never connecting by
   itself.
 
+### The shared drive
+
+With **Shared drive in Windows** on, the desktop shows a drive called
+**IguanaXterm** (in Explorer, under This PC), and the pane gets a **Files** tab
+next to **Desktop** that shows the same folder. Use it as for SSH:
+
+- **Upload files / Upload folder** puts files on the drive, and Windows sees
+  them straight away.
+- What Windows saves there shows up after **Refresh**. **Download** brings
+  it here, with resume, and folders can be saved on the server as usual.
+
+Each person who uses the site gets their own folder, also on a shared site.
+The folder is deleted with the site (or the account). It's capped at 2 GiB by
+default (`GANXTERM_DRIVE_MAX_BYTES`). The cap stops uploads from IguanaXterm,
+but Windows itself can write past it.
+
+Files only travel through the **Files** tab. Guacamole's own drag-and-drop
+file transfer is switched off, so the one-way switches and the cap can't be
+bypassed.
+
 ### Through SSH
 
 As for VNC, **Connect → Through SSH session "…"** reaches a desktop that only
@@ -170,6 +192,5 @@ local port for it. That port accepts one connection, from guacd only.
   display scale to Windows, so it's one or the other (see **Use every
   pixel**).
 
-Microphone, file transfer through a shared drive, printing and recording are
-planned
+Microphone, printing and recording are planned
 ([#63](https://github.com/El-Iguana/iguanaxterm_wapyt/issues/63)).
