@@ -92,6 +92,9 @@ ready on your server.
 | **Performance** | **Balanced** (default): the server's colour depth, with themes and font smoothing. **Best quality** for a fast network: 32-bit colour and every Windows effect (wallpaper, window contents while dragging, Aero, menu animations). **Slow link**: 16-bit colour, no effects. **Custom** lets you pick the colour depth and each effect |
 | **Use every pixel on high-DPI screens** | Off by default. On a high-DPI (Retina, 4K) screen the desktop is normally drawn at normal size and stretched, so it looks a little soft. On sends every pixel: sharp, but Windows draws everything smaller (half size on a 2x screen). Raise the display scaling inside Windows to make it bigger again |
 | **Connect** | Directly, or through an SSH session, as for VNC |
+| **Remote Desktop Gateway** | For a desktop behind a gateway (the usual setup for company Windows machines). Give the gateway's host and port (443); **Host** above is then the desktop as the gateway sees it. A gateway and an SSH tunnel can't be combined |
+| **Gateway uses the same login** | On by default. Off shows the gateway's own username, domain and password. The gateway password is stored encrypted, like the site's |
+| **Desktop certificate thumbprint** | Optional, for a desktop behind a gateway. See below |
 
 The password **never reaches the browser**. IguanaXterm does the login with
 guacd itself, and the page only receives the picture.
@@ -111,6 +114,21 @@ itself first, then tells guacd to accept exactly that one.
   downgrade.
 - With **RDP security** there is no certificate, so nothing is pinned. Use it
   only on a network you trust.
+
+**Behind a Remote Desktop Gateway**, the gateway's certificate is pinned the
+same way, and guacd is told to accept only that one. **Forget host key**
+forgets it too, and changing the gateway's host or port re-pins.
+
+IguanaXterm can't reach the desktop behind the gateway, so it can't read the
+desktop's certificate. Paste the desktop's **Thumbprint** into the site to
+have it checked as well. On the Windows machine, open its Remote Desktop
+certificate (`certlm.msc` → Remote Desktop → Certificates) → Details →
+Thumbprint. Without a thumbprint, the desktop's certificate isn't checked, and
+the gateway's pin is checked by IguanaXterm just before each connection.
+
+The gateway support hasn't been tried against a real gateway yet
+([#75](https://github.com/El-Iguana/iguanaxterm_wapyt/issues/75)). Please
+report how it goes.
 
 ### In the pane
 
@@ -152,6 +170,6 @@ local port for it. That port accepts one connection, from guacd only.
   display scale to Windows, so it's one or the other (see **Use every
   pixel**).
 
-Microphone, RD Gateway, file transfer through a shared drive, printing and
-recording are planned
+Microphone, file transfer through a shared drive, printing and recording are
+planned
 ([#63](https://github.com/El-Iguana/iguanaxterm_wapyt/issues/63)).
