@@ -96,6 +96,7 @@ ready on your server.
 | **Gateway uses the same login** | On by default. Off shows the gateway's own username, domain and password. The gateway password is stored encrypted, like the site's |
 | **Desktop certificate thumbprint** | Optional, for a desktop behind a gateway. See below |
 | **Shared drive in Windows** | Off by default. Windows gets a drive named **IguanaXterm**, and the pane gets a **Files** tab showing the same folder. Shown only where the server has drives set up (the container installs do) |
+| **Print to PDF** | Off by default. Windows gets a printer called **IguanaXterm PDF**; whatever you print to it downloads in your browser as a PDF |
 | **Files can go to Windows / come from Windows** | Both on by default. Turn one off to make the drive one-way: IguanaXterm then can't put files in (or change or delete them), or can't take files out |
 
 The password **never reaches the browser**. IguanaXterm does the login with
@@ -177,6 +178,16 @@ Files only travel through the **Files** tab. Guacamole's own drag-and-drop
 file transfer is switched off, so the one-way switches and the cap can't be
 bypassed.
 
+### Printing
+
+With **Print to PDF** on, print from any Windows program and pick the
+**IguanaXterm PDF** printer. The document is turned into a PDF and downloads in
+your browser, named after the document, and a message says so. Print jobs over
+100 MiB aren't downloaded; you get a message instead.
+
+Not yet tried against a real Windows machine
+([#77](https://github.com/El-Iguana/iguanaxterm_wapyt/issues/77)).
+
 ### Through SSH
 
 As for VNC, **Connect → Through SSH session "…"** reaches a desktop that only
@@ -192,5 +203,5 @@ local port for it. That port accepts one connection, from guacd only.
   display scale to Windows, so it's one or the other (see **Use every
   pixel**).
 
-Microphone, printing and recording are planned
+Microphone and recording are planned
 ([#63](https://github.com/El-Iguana/iguanaxterm_wapyt/issues/63)).
