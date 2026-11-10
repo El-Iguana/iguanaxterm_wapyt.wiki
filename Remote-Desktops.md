@@ -88,6 +88,7 @@ ready on your server.
 | **When the pane resizes** | **Follow the pane (display update)**: the remote screen takes the pane's size, live. **(reconnect)** for older servers that can only change size by reconnecting. **Fixed size** keeps the first size and scales the picture |
 | **Keyboard layout** | The layout the Windows session uses, so keys map to the right characters |
 | **Admin console session** | Connect to the server's console session (`mstsc /admin`) |
+| **Play the desktop's sound** | On by default. Turn it off to save bandwidth on a slow link: then no sound is sent at all |
 | **Connect** | Directly, or through an SSH session, as for VNC |
 
 The password **never reaches the browser**. IguanaXterm does the login with
@@ -118,9 +119,12 @@ The VNC buttons (**Paste to desktop**, **Copy from desktop**,
 |---|---|
 | **Win** | Sends the Windows key, which this computer keeps for itself |
 | **Fullscreen** | Fills the screen with the desktop; **Esc** leaves |
+| **Sound / Muted** | Mutes this site's sound. It's remembered for the site, in this browser only. Shown only when the site plays sound |
 
 - **The keyboard only reaches Windows while the desktop has focus.** Click it
   first. Typing in another pane never goes there.
+- **Sound** plays in the browser. Browsers hold sound back until you click or
+  type in the page, so the first click on the desktop starts it.
 - **Clipboard, both ways**, as for VNC: what Windows copies lands here, and
   **Ctrl+V** inside the desktop sends your clipboard across and pastes.
 - **Keys the browser keeps:** Ctrl+W, Ctrl+T, Ctrl+N and Ctrl+Tab close or
@@ -140,6 +144,6 @@ local port for it. That port accepts one connection, from guacd only.
 
 ### Not yet
 
-Audio, file transfer through a shared drive, RD Gateway, recording and
-printing are planned for later
+Microphone, performance presets, RD Gateway, file transfer through a shared
+drive, printing and recording are planned
 ([#63](https://github.com/El-Iguana/iguanaxterm_wapyt/issues/63)).
