@@ -11,7 +11,6 @@ found along the way.
 ```
 service.py              ASGI entry point: configuration, hooks, routes, static mounts
 manage.py               the admin CLI
-pytincture_compat.py    pytincture workarounds (Windows)
 appcode/                pytincture's modules path
   iguanaxterm.py        the browser UI (Pyodide)
   services/
@@ -23,6 +22,8 @@ appcode/                pytincture's modules path
     about.py            the version and project links, both sides
     terminal_ws.py      WebSocket relay for SSH and Telnet
     vnc_ws.py, rfb.py   WebSocket relay for VNC, with the VNC login done here
+    rdp_ws.py, guacd.py, guac.py, rdp_cert.py, drive.py
+                        RDP through guacd: relay, certificate pin, shared drives
     transfer.py         plain routes for bytes: upload, download (with ranges)
     ssh.py, telnet.py, ftp.py
                         key loading and host-key pinning; Telnet IAC; FTP/FTPS
@@ -30,6 +31,7 @@ appcode/                pytincture's modules path
     paths.py            shared by server and browser, incl. the session types
   vendor/               xterm.js, GridStack, noVNC, served same-origin
 tests/                  unit tests; smoke/ drives the real UI in a browser
+desktop/                the Linux desktop app (Electron) and its installer
 tools/windows/          the native Windows installer
 ```
 

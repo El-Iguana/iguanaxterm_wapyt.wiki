@@ -70,6 +70,7 @@ Where that is:
 |---|---|
 | Container | The data volume (`downloads/<you>/`), reached through Saved files |
 | Container with `compose.downloads.yaml` (Docker), or the `podman run` command (Podman on Linux) | A folder on the host, by default `~/Downloads/IguanaXterm/<you>/`; `GANXTERM_DOWNLOAD_HOST_DIR` chooses another. Use a dedicated folder, not `~/Downloads` itself |
+| Linux desktop app | Your own `~/Downloads/IguanaXterm` |
 | Windows installer | Your own **Downloads\IguanaXterm** |
 
 Details: [INSTALL.md §6](https://github.com/El-Iguana/iguanaxterm_wapyt/blob/main/INSTALL.md#6-folder-downloads).

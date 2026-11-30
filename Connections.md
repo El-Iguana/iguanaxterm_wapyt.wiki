@@ -38,7 +38,7 @@ See [Workspace](Workspace).
 | **SFTP (files only)** | 22 | — | SFTP | For hosts with no shell to offer |
 | **FTP (files only)** | 21 | — | FTP/FTPS | User and password; upgrades to TLS when the server supports it |
 | **VNC (remote desktop)** | 5900 | — | — | A desktop in the pane; see [Remote Desktops](Remote-Desktops) |
-| **RDP (Windows desktop)** | 3389 | — | — | From 2.4.0, container installs only. A Windows desktop in the pane; see [Remote Desktops](Remote-Desktops#rdp-desktops) |
+| **RDP (Windows desktop)** | 3389 | — | — | From 2.4.0, on the container install and (from 2.7.0) the Linux desktop app. A Windows desktop in the pane; see [Remote Desktops](Remote-Desktops#rdp-desktops) |
 
 Changing the type sets its default port and enables only the fields that type
 uses.
@@ -99,7 +99,7 @@ To check whether the container can reach a host and port:
 docker compose exec iguanaxterm python manage.py probe host.docker.internal 22
 ```
 
-The Windows installer runs directly on your computer, so `127.0.0.1` is
+The Windows installer and the Linux desktop app run directly on your computer, so `127.0.0.1` is
 simply this computer.
 
 Details: [INSTALL.md §5](https://github.com/El-Iguana/iguanaxterm_wapyt/blob/main/INSTALL.md#5-connect-to-your-servers).

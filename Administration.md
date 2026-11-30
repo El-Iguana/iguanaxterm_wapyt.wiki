@@ -98,13 +98,33 @@ Set in `.env` for the container, or the environment:
 | `GANXTERM_UPDATE_CHECK` | `on` | `off` stops the server asking GitHub whether a newer release is out (toolbar badge, About). From 2.1.0 |
 | `GANXTERM_BIND` | `0.0.0.0` | Listen address (`127.0.0.1` with host networking) |
 | `PORT` | `8765` | The service's own listen port |
+| `GANXTERM_LOGIN_IDLE_HOURS` / `GANXTERM_LOGIN_MAX_HOURS` | `8` / `24` (local installs: 30 days) | [How long a login lasts](#how-long-a-login-lasts). From 2.7.0 |
 | `AUTH_LOGIN_RATE_LIMIT_ATTEMPTS` / `AUTH_LOGIN_RATE_LIMIT_WINDOW_SECONDS` | `20` / `60` | Sign-in throttling (pytincture's) |
 | `GANXTERM_DATA_DIR` | container `/data` | Database and keys. **Do not set it in `.env`** for the container: it would move the data out of the volume |
+
+## How long a login lasts
+
+A login ends after **8 hours without activity**, and 24 hours after signing in
+whatever happens. From 2.7.0 both can be set, in hours:
+`GANXTERM_LOGIN_IDLE_HOURS` and `GANXTERM_LOGIN_MAX_HOURS`. The second defaults to
+24, or to the idle time if that is longer. Local installs keep you signed in for
+30 days.
+
+- **Activity** is opening, browsing, reloading and the like. Typing in a terminal
+  or a desktop is not.
+- **From 2.7.0 an expired login doesn't close anything.** Terminals and desktops
+  keep running, and the next action asks for the password over the page. The
+  page behind it is blurred and can't be used until then.
+- **Changing a password doesn't end logins that already exist.** Deleting the
+  account, or taking a site list or role away, stops what it allowed at once.
+- A shorter idle time suits shared computers; a long one means anyone at an
+  unlocked computer reaches the saved sites.
 
 ## RDP and guacd
 
 From 2.4.0, RDP desktops go through **guacd**, Apache Guacamole's proxy, in a
-second container (`iguanaxterm-guacd`) that compose starts with IguanaXterm.
+second container (`iguanaxterm-guacd`) that compose starts with IguanaXterm. The
+Linux desktop app runs one of its own while it's open.
 
 - **guacd has no authentication.** Anyone who can reach its port (4822) can
   make it connect anywhere. compose never publishes it; with

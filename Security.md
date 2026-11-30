@@ -15,6 +15,10 @@ them in.
   agent and `~/.ssh` keys are never tried.
 - Account passwords are hashed with bcrypt. Sign-ins are rate-limited (20
   attempts per 60 seconds, per address and per account).
+- A login that has expired is asked for again over the page (from 2.7.0). Until
+  then the open terminals and desktops behind it are blurred and can't be typed into;
+  they do stay connected. See
+  [how long a login lasts](Administration#how-long-a-login-lasts).
 
 ## Shared sites
 
@@ -61,10 +65,12 @@ From 2.3.0 Admins and Power Users can share sites through site lists (see
   (`127.0.0.1`). Anything else needs HTTPS in front; see
   [Administration](Administration#reaching-it-from-other-machines).
 - The container publishes its port on `127.0.0.1` only, and runs as an
-  unprivileged user. The Windows installer listens on `127.0.0.1` only.
+  unprivileged user. The Windows installer (`127.0.0.3`) and the
+  Linux desktop app (`127.0.0.1`) are reachable from that computer only.
 - Requests are checked against the configured origin and host names.
 - guacd, which does the RDP work, has no login of its own. It is never
-  published, and on host networking it listens on `127.0.0.1` only. The RDP
+  published, and on host networking and in the Linux desktop app it listens on
+  `127.0.0.1` only, where other programs on that computer can reach it. The RDP
   password never reaches the browser.
 - Plain VNC and plain FTP are unencrypted. FTP upgrades to TLS whenever the
   server offers it; for VNC, tunnel through an SSH session.

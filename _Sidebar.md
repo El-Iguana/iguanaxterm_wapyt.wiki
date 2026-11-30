@@ -9,6 +9,7 @@
 - [Terminal](Terminal)
 - [Files](Files)
 - [Remote Desktops](Remote-Desktops)
+  - [RDP (Windows)](Remote-Desktops#rdp-desktops)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
 
 **Running it**

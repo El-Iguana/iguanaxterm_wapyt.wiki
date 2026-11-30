@@ -80,15 +80,35 @@ Still stuck? More in
 [INSTALL.md §10](https://github.com/El-Iguana/iguanaxterm_wapyt/blob/main/INSTALL.md#10-troubleshooting),
 or open an [issue](https://github.com/El-Iguana/iguanaxterm_wapyt/issues).
 
+## Signing in
+
+**It asks for the password in the middle of work.** Your login expired. Open
+connections are still running: sign in and carry on. Administrators can change
+[how long a login lasts](Administration#how-long-a-login-lasts).
+
+**"Your last action gave up waiting; please repeat it."** Signing in took longer
+than 35 seconds, so that one action was dropped. Nothing else is affected.
+
+**The desktop app says "No IguanaXterm answers at …".** It was told to open that
+server, which isn't answering. Start the server, or remove the address from
+`~/.config/IguanaXterm/config.json` to use the app locally.
+
 ## RDP desktops
 
 **RDP isn't offered as a session type.** RDP needs guacd: the container
-install starts it, the Windows installer can't (guacd is Linux-only).
+install starts it, and so does the Linux desktop app if Podman is installed;
+the Windows installer can't (guacd is Linux-only).
 **About** says whether RDP is ready; `manage.py health --rdp` says it too.
 
 **"The RDP service (guacd) isn't reachable."** The `iguanaxterm-guacd`
 container isn't running: `docker compose up -d` starts it,
-`docker compose logs guacd` says why it stopped.
+`docker compose logs guacd` says why it stopped. In the Linux desktop app, wait a
+moment after opening it, or close and reopen it; the first start may still be
+downloading guacd.
+
+**An RDP desktop drops in the middle of a session.** guacd 1.6.0 can crash
+([#87](https://github.com/El-Iguana/iguanaxterm_wapyt/issues/87)). Reconnect; the
+Windows session is usually still there.
 
 **"The login was refused … Check … the Security setting."** Usually a
 mismatch in the session's **Security**: Windows wants **NLA**, an older or

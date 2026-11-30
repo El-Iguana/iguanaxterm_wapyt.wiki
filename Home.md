@@ -1,6 +1,8 @@
-**IguanaXterm** is a self-hosted, browser-based terminal manager: SSH and
-Telnet terminals, SFTP and FTP file browsing, and remote desktops over VNC
-and RDP, all from one web page. Nothing to install on the computer you use it from.
+**IguanaXterm** is a self-hosted terminal and remote desktop manager: SSH and
+Telnet terminals, **Windows remote desktops over RDP**, VNC, and SFTP and FTP
+file browsing, all from one page. Run it as a **server** people open in a
+browser, with nothing to install on their computers, or as a **local** app for
+yourself: see [Installing](Installing).
 
 ![IguanaXterm: sessions in folders, and four tiled panes: SSH terminals on three servers and a file browser in a backups folder](https://raw.githubusercontent.com/El-Iguana/iguanaxterm_wapyt/main/docs/images/iguanaxterm.png)
 
@@ -19,7 +21,8 @@ pytincture backend-for-frontend.
 | Arrange connections in tabs or tiles | [Workspace](Workspace) |
 | Use the terminal: search, copy and paste | [Terminal](Terminal) |
 | Browse, upload and download files | [Files](Files) |
-| Open a remote desktop | [Remote Desktops](Remote-Desktops) |
+| Open a Windows desktop over RDP | [RDP desktops](Remote-Desktops#rdp-desktops) |
+| Open a VNC desktop | [Remote Desktops](Remote-Desktops) |
 | Learn the keys | [Keyboard Shortcuts](Keyboard-Shortcuts) |
 | Run it for other people, back it up, reset a password | [Administration](Administration) |
 | Know what it protects and how | [Security](Security) |
@@ -28,7 +31,11 @@ pytincture backend-for-frontend.
 
 ## At a glance
 
-- **Connections** per user: SSH, Telnet, SFTP, FTP(S) and VNC, saved in
+- **RDP desktops** in a pane: the screen follows the pane, clipboard both ways,
+  sound, a shared drive, printing to PDF, and SSH tunnels or a Remote Desktop
+  Gateway to reach them. The password stays on the server and the certificate is
+  pinned. [RDP desktops](Remote-Desktops#rdp-desktops)
+- **Connections** per user: SSH, Telnet, SFTP, FTP(S), VNC and RDP, saved in
   folders with a filter, credentials encrypted at rest and never sent back to
   the browser.
 - **Roles and site lists**: Admins, Power Users and Users. Share sites with
@@ -41,7 +48,7 @@ pytincture backend-for-frontend.
   automatic reconnect.
 - **Files** over SFTP or FTP/FTPS: upload files or whole folders, download
   where you choose, and downloads that resume after a dropped connection.
-- **Remote desktops** over VNC, directly or through a saved SSH session, with
+- **VNC desktops**, directly or through a saved SSH session, with
   the clipboard both ways.
 - **Host keys pinned** on first use; a changed key is refused, not accepted.
 - **Accounts**: several users, each with their own connections.

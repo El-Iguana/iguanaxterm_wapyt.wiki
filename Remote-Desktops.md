@@ -74,9 +74,15 @@ server such as xrdp, in a pane. The RDP work is done by
 FreeRDP, the same library Remmina uses. It runs as a second, private container
 next to IguanaXterm.
 
-**Only on container installs.** guacd runs on Linux only, so the Windows
-installer has no RDP: the type isn't offered. **About** says whether RDP is
-ready on your server.
+At a glance: the screen follows the pane, clipboard both ways, sound, a
+[shared drive](#the-shared-drive), [printing to PDF](#printing), performance
+presets, [SSH tunnels](#through-ssh) and a Remote Desktop Gateway to reach it,
+and a [pinned certificate](#the-certificate-is-pinned).
+
+**Where you get it:** the container install and, from 2.7.0, the
+[Linux desktop app](Installing#linux-desktop-app) with Podman. guacd runs on
+Linux only, so the Windows installer has no RDP: the type isn't offered.
+**About** says whether RDP is ready.
 
 ### Settings
 
@@ -95,7 +101,7 @@ ready on your server.
 | **Remote Desktop Gateway** | For a desktop behind a gateway (the usual setup for company Windows machines). Give the gateway's host and port (443); **Host** above is then the desktop as the gateway sees it. A gateway and an SSH tunnel can't be combined |
 | **Gateway uses the same login** | On by default. Off shows the gateway's own username, domain and password. The gateway password is stored encrypted, like the site's |
 | **Desktop certificate thumbprint** | Optional, for a desktop behind a gateway. See below |
-| **Shared drive in Windows** | Off by default. Windows gets a drive named **IguanaXterm**, and the pane gets a **Files** tab showing the same folder. Shown only where the server has drives set up (the container installs do) |
+| **Shared drive in Windows** | Off by default. Windows gets a drive named **IguanaXterm**, and the pane gets a **Files** tab showing the same folder. Shown only where the server has drives set up (the container installs and the Linux desktop app do) |
 | **Print to PDF** | Off by default. Windows gets a printer called **IguanaXterm PDF**; whatever you print to it downloads in your browser as a PDF |
 | **Files can go to Windows / come from Windows** | Both on by default. Turn one off to make the drive one-way: IguanaXterm then can't put files in (or change or delete them), or can't take files out |
 

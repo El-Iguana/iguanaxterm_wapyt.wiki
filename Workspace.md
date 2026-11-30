@@ -65,4 +65,5 @@ Sessions deleted in the meantime are dropped from the layout.
 ## Signing out
 
 **Logout** in the toolbar asks first when connections are open, then closes
-them.
+them. A login that expires closes nothing: see
+[how long a login lasts](Administration#how-long-a-login-lasts).

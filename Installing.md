@@ -1,11 +1,25 @@
-IguanaXterm runs in three ways. The step-by-step instructions for each are in
+There are two kinds of install. Pick by who will use it:
+
+| | **Server** | **Local** |
+|---|---|---|
+| For | several people, each with their own account | you, on this computer only |
+| Reached from | this computer, and others through HTTPS | this computer only |
+| Install | [Container](#container) | [Linux desktop app](#linux-desktop-app) or [Windows installer](#windows-installer) |
+| RDP desktops | Yes | Linux: yes, with Podman. Windows: no |
+| Stays signed in | 8 hours without activity | 30 days |
+
+The two keep separate data and can be on one computer together. A local install
+on macOS is planned; use the container there.
+
+The step-by-step instructions are in
 [INSTALL.md](https://github.com/El-Iguana/iguanaxterm_wapyt/blob/main/INSTALL.md);
 this page helps you choose and covers the essentials.
 
 | Way | For | Needs |
 |---|---|---|
-| **Container** (compose) | Most people, any OS | Docker or Podman |
-| **Windows installer** | One Windows computer, no Docker | Windows 10/11, 64-bit |
+| **Container** (server) | Several people, any OS | Docker or Podman |
+| **Linux desktop app** (local) | One Linux computer. From 2.7.0 | git, uv and npm; Podman for RDP |
+| **Windows installer** (local) | One Windows computer, no Docker | Windows 10/11, 64-bit |
 | **From source** | Working on IguanaXterm | Python 3.13, uv, the wapyt checkout |
 
 ## Container
@@ -49,12 +63,48 @@ Podman on Linux uses a `podman run` command instead of
 `compose.downloads.yaml`; see [Files](Files#folders-saved-on-the-server) and
 [INSTALL.md §6](https://github.com/El-Iguana/iguanaxterm_wapyt/blob/main/INSTALL.md#6-folder-downloads).
 
+## Linux desktop app
+
+From 2.7.0: IguanaXterm in a window of its own, for you alone, with nothing
+left running after you close it.
+
+```sh
+git clone https://github.com/El-Iguana/iguanaxterm_wapyt.git
+cd iguanaxterm_wapyt
+desktop/install.sh
+```
+
+**IguanaXterm** is then in the application menu. The first sign-in is `admin` /
+`change_me`, and IguanaXterm asks you to change it.
+
+- Needs `git`, [uv](https://docs.astral.sh/uv/) and `npm`. **RDP desktops need
+  Podman**: the app runs its own guacd on `127.0.0.1` while it's open. Docker
+  isn't used here.
+- It installs a copy to `~/.local/lib/iguanaxterm`, about 400 MB. The cloned
+  folder can be deleted afterwards.
+- Your data is in `~/.local/share/iguanaxterm`. Folders saved on the "server" go
+  to `~/Downloads/IguanaXterm`.
+- **Start with a server's accounts and sites:** stop the server, then
+  `desktop/install.sh --import iguanaxterm-data` (a Podman volume) or
+  `--import backup.tgz` (a [backup](Administration#backups), from Docker or
+  Podman). It only works while the local install has no data of its own, and it
+  leaves out saved folders and RDP shared drives.
+- **Open a server in the window instead:** put
+  `{"url": "https://terminal.example.com/iguanaxterm"}` in
+  `~/.config/IguanaXterm/config.json`. The app then starts nothing here.
+- **Changed from 2.6.0:** the app no longer opens a server it finds on port
+  8765 by itself. Name it as above.
+- Uninstall with `desktop/install.sh --uninstall`; your data is kept.
+
+Tested on Bazzite (Fedora). Details:
+[INSTALL.md §13](https://github.com/El-Iguana/iguanaxterm_wapyt/blob/main/INSTALL.md#13-local-install-on-linux-desktop-app).
+
 ## Windows installer
 
 `IguanaXterm-<version>-setup.exe` from the
 [releases](https://github.com/El-Iguana/iguanaxterm_wapyt/releases): no
 administrator rights, no container engine, no certificate. It runs IguanaXterm
-in the background on `127.0.0.1` for you alone, with a tray icon, and opens
+in the background on `127.0.0.3` for you alone, with a tray icon, and opens
 your browser. The first sign-in is `admin` / `change_me`, and IguanaXterm asks
 you to change it.
 
@@ -69,7 +119,7 @@ you to change it.
   the default keeps it.
 - To update, run the new installer over the old one: see [Updating](#updating).
 - **No RDP desktops.** They need guacd, which runs on Linux only; use the
-  container for RDP.
+  container or the Linux desktop app for RDP.
 
 Details: [INSTALL.md §12](https://github.com/El-Iguana/iguanaxterm_wapyt/blob/main/INSTALL.md#12-windows-without-docker-native-installer).
 
@@ -105,6 +155,7 @@ lets you go back.
 | Container, from a ZIP | Unzip the new version into a new folder, copy your `.env` into it, and run `docker compose up -d --build` there, with the same compose files. The project, container and volume have fixed names, so it takes over the same data. |
 | Container, with the `podman run` command | Remove the old container (`podman rm -f iguanaxterm`), then run the `podman build` and `podman run` commands from [INSTALL.md §6](https://github.com/El-Iguana/iguanaxterm_wapyt/blob/main/INSTALL.md#saving-folders-to-this-computer) again. The data volume stays. |
 | Windows installer | Run the new `setup.exe`. **Don't uninstall first.** It installs into the same folder and stops a running IguanaXterm before replacing files; your data lives outside that folder. |
+| Linux desktop app | Quit IguanaXterm, `git pull`, then `desktop/install.sh` again |
 | From source | `git pull`, `uv sync`, rebuild the wapyt wheel if wapyt changed, restart |
 
 The database is updated on the first start and only ever gains columns or
